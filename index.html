@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q9L1wDRApMYBZ/jlDiKZM3vFYRheJIedGdXopQjsRnY=' 'sha256-iuouEi+OCt5aMhqROIx7es5/VDK7mRTnVdxaORTeh7M=' 'sha256-tMblP5hThTWxH9ZlVifUf7WHezrZclaL/wpwJsS21cQ=' 'sha256-RrL6vnzyRvOnZ2ABB9GCkLf5T+Rh7ot5w9pkRplUAQ8=' 'sha256-7zQ4AdsjHGnGwkVMnpQAOGqskn5YI4esrS5Jbs5c4EI=' 'sha256-KppUBAH1xzRws2TZKK3uCdt9nkjkiLjc586Dsw/XiXk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q9L1wDRApMYBZ/jlDiKZM3vFYRheJIedGdXopQjsRnY=' 'sha256-iuouEi+OCt5aMhqROIx7es5/VDK7mRTnVdxaORTeh7M=' 'sha256-tMblP5hThTWxH9ZlVifUf7WHezrZclaL/wpwJsS21cQ=' 'sha256-RrL6vnzyRvOnZ2ABB9GCkLf5T+Rh7ot5w9pkRplUAQ8=' 'sha256-4v9Z8bRwWBiPGk6Nm5QVs7dSpH4sX6Yg/SaVsvnjuvM=' 'sha256-KppUBAH1xzRws2TZKK3uCdt9nkjkiLjc586Dsw/XiXk='; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <script>(function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},l=g('sheet3d-lang')||""||(navigator.language||'en');d.lang=/^ko/i.test(l)?'ko':'en';d.dataset.theme=g('sheet3d-theme')==='light'?'light':'dark';})();</script>
 <title>Sheet 3D</title>
 <meta name="description" content="Open a CSV of dated numbers and see the trend head-on in 3D. Runs in your browser; nothing is uploaded.">
@@ -35169,7 +35169,7 @@ function createPair(box){
       li.append(b);pl.append(li);
     });
     more.hidden=ps.length<=base;if(!more.hidden)setBtn(more,openAll?'up':'down',openAll?$t('접기','Show fewer'):$t((F.direct<=PROP_MAX?'다른 행을 거쳐 이어진 ':'')+`${ps.length-base}개 더 보기`,`Show ${ps.length-base} more`+(F.direct<=PROP_MAX?' linked through another row':'')));
-    if(!ps.length)pl.append(E('li','none',F.tested?$t('우연으로 보기 어려운 조합이 없습니다','No pair stands out from chance'):$t(`값이 ${span_(S.n)}치뿐이라 비교할 수 없습니다. 10${UN.k[0]} 이상 필요합니다`,`Only ${span_(S.n)} of data. At least 10 are needed`)));
+    if(!ps.length)pl.append(E('li','none',F.tested||S.n>=10?$t('우연으로 보기 어려운 조합이 없습니다','No pair stands out from chance'):$t(`값이 ${span_(S.n)}치뿐이라 비교할 수 없습니다. 10${UN.k[0]} 이상 필요합니다`,`Only ${span_(S.n)} of data. At least 10 are needed`)));
   }
   more.addEventListener('click',()=>{openAll=!openAll;props();});
   function render(model,{pair,basis,lag}={}){

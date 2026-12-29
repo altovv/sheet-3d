@@ -948,7 +948,7 @@ function createPair(box){
       li.append(b);pl.append(li);
     });
     more.hidden=ps.length<=base;if(!more.hidden)setBtn(more,openAll?'up':'down',openAll?$t('접기','Show fewer'):$t((F.direct<=PROP_MAX?'다른 행을 거쳐 이어진 ':'')+`${ps.length-base}개 더 보기`,`Show ${ps.length-base} more`+(F.direct<=PROP_MAX?' linked through another row':'')));
-    if(!ps.length)pl.append(E('li','none',F.tested?$t('우연으로 보기 어려운 조합이 없습니다','No pair stands out from chance'):$t(`값이 ${span_(S.n)}치뿐이라 비교할 수 없습니다. 10${UN.k[0]} 이상 필요합니다`,`Only ${span_(S.n)} of data. At least 10 are needed`)));
+    if(!ps.length)pl.append(E('li','none',F.tested||S.n>=10?$t('우연으로 보기 어려운 조합이 없습니다','No pair stands out from chance'):$t(`값이 ${span_(S.n)}치뿐이라 비교할 수 없습니다. 10${UN.k[0]} 이상 필요합니다`,`Only ${span_(S.n)} of data. At least 10 are needed`)));
   }
   more.addEventListener('click',()=>{openAll=!openAll;props();});
   function render(model,{pair,basis,lag}={}){
