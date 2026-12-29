@@ -1,0 +1,51 @@
+/* sheet-3d design tokens. The 3D scene reads its colors from here too */
+:root{
+  /* 브랜드: 키 컬러 매트 초록(--brand-600). 바탕 매트는 같은 색상(색상환 약 156도)의 가장 짙은 단계 */
+  --brand-50:#edf6f1;--brand-100:#d5ebdf;--brand-300:#8fcfb1;--brand-500:#3f9a74;--brand-600:#2f7d5f;--brand-700:#25664d;--brand-900:#24372f;
+  --mark:#ffd84a;/* 표시 노랑: 심볼의 가장 높은 기둥, 눈여겨볼 한 곳에만 */
+  --mat:var(--brand-900);--mat-line:#2e463d;--mat-raise:#2e463d;--mat-border:#4a6358;
+  --ink:#f4f1ea;--sub:#b9c4bd;
+  --paper:#f7f5ef;--paper-a:rgba(247,245,239,.94);--paper-ink:#1d1b18;--paper-sub:#6b6361;--paper-line:#d9d4ca;
+  --surface:#fffdf9;--shadow-s:rgba(0,0,0,.18);--backdrop:rgba(0,0,0,.5);--shadow-m:rgba(0,0,0,.28);--shade:#141210;
+  --accent:var(--brand-300);--accent-on:var(--brand-900);--lit:#ffe9a8;--sky:#fff4e0;--ground:#b8b0a0;
+  --cost-body:#f0b77f;--cost-roof:#f8d8b2;--cost-win:#7d5230;
+  --in-body:#aebde9;--in-roof:#dbe3f8;--in-win:#44558a;
+  --cv-body:#e6dccd;--cv-roof:#f6f1e8;--cv-win:#6f665a;
+  --rev-body:#97d3b4;--rev-roof:#cdeedc;--rev-win:#2c6a4d;
+  --bad-body:#f08f84;--bad-roof:#fbd0ca;--bad-win:#8a2f26;
+  /* 평균 대비 색: 평균보다 크게 낮음 → 크게 높음 */
+  --zl2-body:#7d9be0;--zl2-roof:#b9caf2;--zl2-win:#2f437c;
+  --zl1-body:#bccaee;--zl1-roof:#e2e9f9;--zl1-win:#4d5f92;
+  --z0-body:#e6dccd;--z0-roof:#f6f1e8;--z0-win:#6f665a;
+  --zh1-body:#f5c48e;--zh1-roof:#fbe2c4;--zh1-win:#83552c;
+  --zh2-body:#ee8a4a;--zh2-roof:#f8c39f;--zh2-win:#6e3510;
+  /* 목표 대비 신호 색: 미달은 이어질수록 짙게(r1→r3), 주의(yl), 달성(gn), 목표 없음(na). 판은 신호가 또렷하게 어둡게 */
+  --r1-body:#e8776a;--r1-roof:#ffb3a8;--r1-win:#7a231b;
+  --r2-body:#d8493b;--r2-roof:#ff9384;--r2-win:#5e140e;
+  --r3-body:#b3261c;--r3-roof:#ff7a6a;--r3-win:#3d0a06;
+  --yl-body:#e9b949;--yl-roof:#ffe08a;--yl-win:#7a5a10;
+  --gn-body:#4fb886;--gn-roof:#a8ecc9;--gn-win:#1d5c40;
+  --na-body:#8d949b;--na-roof:#c3c9cf;--na-win:#4a5057;
+  /* 추세 색: 나빠짐(td)·비슷(tf)·좋아짐(tu). 판은 목표 대비처럼 어둡게 */
+  --td-body:#d8493b;--td-roof:#ff9384;--td-win:#5e140e;
+  --tf-body:#6f767d;--tf-roof:#a9b0b6;--tf-win:#3a3f44;
+  --tu-body:#4fb886;--tu-roof:#a8ecc9;--tu-win:#1d5c40;
+  --td-strip:#5a2620;
+  --sg-back:#14181c;--sg-ink:#f4f1ea;--sg-ink2:#c6c9cd;--sg-board:#262b30;--sg-line:#3a4148;--sg-strip:#333a41;--sg-smoke:#9aa1a8;--sg-ember:#ff9a3d;
+  --sg-red:#ff5a47;--sg-yel:#ffc93c;--sg-grn:#3ecf8e;
+  --sg-red-a:rgba(255,90,71,.2);--sg-red-b:rgba(255,90,71,.4);--sg-red-c:rgba(255,90,71,.62);--sg-yel-a:rgba(255,201,60,.24);--sg-grn-a:rgba(62,207,142,.22);--sg-alarm:rgba(255,72,52,.5);
+  /* 2D 꺾은선 행 색 8가지(짙은 바탕용). 색약 구분·대비 검사 통과 */
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
+  --r:12px;--r-in:8px;--r-xs:4px;--r-pill:999px;
+  /* 조작 요소: 높이 2단·반경 1개·글자 1단. 손가락 기기는 높이만 키운다 */
+  --h-ctl:36px;--h-ctl-s:32px;--r-ctl:8px;--fs-ctl:14px;--ic:16px;
+}
+@media(pointer:coarse){:root{--h-ctl:44px;--h-ctl-s:40px}}
+/* 밝은 화면: 바탕(매트)과 글자만 바꾼다. 판·빌딩·말풍선은 원래 종이색이라 그대로 둔다 */
+:root[data-theme=light]{color-scheme:light;
+  --mat:#ffffff;--mat-line:#ebeeec;--mat-raise:#f3f6f4;--mat-border:#cfd7d2;
+  --ink:#1d1b18;--sub:#5b6660;--accent:var(--brand-600);--accent-on:#ffffff;
+  --shadow-s:rgba(0,0,0,.12);--shadow-m:rgba(0,0,0,.18);
+  /* 꺾은선 행 색(흰 바탕용): 같은 색상에서 흰 바탕 대비 3:1 이상으로 어둡게 */
+  --s1:#1f6fd1;--s2:#c4501a;--s3:#00866d;--s4:#9a6a00;--s5:#c2336f;--s6:#13801f;--s7:#6c58d6;--s8:#c8403f;
+}

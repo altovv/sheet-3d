@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {createRequire} from 'node:module';
+createRequire(import.meta.url)('../skills/sheet-3d/assets/parse.js');
+const {parse,num,parseDate,guessGoals}=globalThis.Sheet3DParse,ex=f=>parse(fs.readFileSync(new URL('../examples/'+f,import.meta.url),'utf8'));
+test('dates down the first column',()=>{const p=ex('daily-shop.csv');assert.equal(p.unit,'day');assert.equal(p.dates.length,56);assert.deepEqual(p.rows.map(r=>r.key),['Ad spend','Visitors','Orders','Refund rate','Revenue','Revenue goal']);assert.deepEqual(guessGoals(p.rows),{Revenue:'Revenue goal'});});
+test('dates across the top, weekly',()=>{const p=ex('weekly-saas.csv');assert.equal(p.unit,'week');assert.equal(p.rows.length,4);assert.equal(p.dates.length,16);});
+test('long rows are pivoted and summed',()=>{const p=ex('long-stores.csv');assert.deepEqual(p.rows.map(r=>r.key),['Seoul','Busan','Daegu']);assert.equal(p.dates.length,30);
+  const q=parse('d,s,v\n2026-01-01,a,1\n2026-01-01,a,2\n2026-01-02,a,5\n2026-01-03,a,7\n');assert.deepEqual(q.rows[0].values,[3,5,7]);});
+test('newest-first tables are turned around',()=>{const p=parse('date,x\n2026-03-03,3\n2026-03-02,2\n2026-03-01,1');assert.deepEqual(p.rows[0].values,[1,2,3]);});
+test('quotes, commas and line breaks inside cells',()=>{const p=parse('date,"Net\nsales, KRW"\n2026-03-01,"1,000"\n2026-03-02,"2,000"\n2026-03-03,"3,000"');assert.equal(p.rows[0].label,'Net\nsales, KRW');assert.deepEqual(p.rows[0].values,[1000,2000,3000]);});
+test('European decimals and semicolons',()=>{const p=parse('Datum;Umsatz\n13.01.2026;1.234,50\n14.01.2026;1.300,00\n15.01.2026;900,25');assert.deepEqual(p.rows[0].values,[1234.5,1300,900.25]);assert.equal(p.unit,'day');});
+test('months, Korean headers and grouped rows',()=>{assert.equal(parse('월,매출\n2026-01,1\n2026-02,2\n2026-03,3').unit,'month');
+  const p=parse('구분,세부,3/1,3/2,3/3\n광고비,전체,1,2,3\n,네이버,1,1,2');assert.deepEqual(p.rows.map(r=>r.label),['광고비 · 전체','광고비 · 네이버']);});
+test('numbers',()=>{assert.equal(num('₩1,200원'),1200);assert.equal(num('(300)'),-300);assert.equal(num('12.5%'),12.5);assert.equal(num('1.2K'),1200);assert.equal(num('−5'),-5);assert.equal(num('n/a'),null);assert.equal(num('#REF!'),null);assert.equal(num(''),null);});
+test('dates',()=>{assert.deepEqual(parseDate('Mar 5, 2026'),{y:2026,m:3,d:5});assert.deepEqual(parseDate('3월 5일'),{y:null,m:3,d:5});assert.equal(parseDate('13/45/2026'),null);assert.equal(parseDate('1.5'),null);});
+test('unreadable tables return an error code',()=>{assert.equal(parse('').error,'empty');assert.equal(parse('a,b\n1,2').error,'nodate');assert.equal(parse('date,x\n2026-01-01,a\n2026-01-02,b\n2026-01-03,c').error,'nonum');});
