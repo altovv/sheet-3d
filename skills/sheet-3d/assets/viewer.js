@@ -157,7 +157,10 @@ function weekly(model,days){
    평균과 직선은 화면에 보이는 기간이 아니라 시트 전체 날짜로 구한다(기간을 7일로 줄여도 판정이 바뀌지 않는다).
    낮을수록 좋은 행(목표에서 「낮을수록 좋음」)은 방향을 뒤집는다 */
 const TR_CUT=.03,TR_WK=.05,TRN=KO?['나빠짐','비슷','좋아짐']:['Worse','Flat','Better'];
-const fmtWk=x=>(Math.abs(x)<TR_WK?'→ ':x>0?'▲ ':'▼ ')+Math.abs(x*100).toLocaleString(LOC,{maximumFractionDigits:Math.abs(x)<.1?1:0})+'%';
+const fmtWk=x=>(Math.abs(x)<TR_WK?'→ ':x>0?'▲ ':'▼ ')+(Math.abs(x)>3?'300%+':Math.abs(x*100).toLocaleString(LOC,{maximumFractionDigits:Math.abs(x)<.1?1:0})+'%');
+/* 한 주 변화율: 맞춘 직선의 가운데 한 주에서, 주 끝 값이 주 처음 값보다 몇 % 달라졌나. x = 한 주 기울기 ÷ 평균.
+   기울기를 평균으로 바로 나누면 「122% 감소」 같은 없는 숫자가 나온다. 0 이상인 값은 100% 넘게 줄지 않게 막는다 */
+function weekRate(x,pos){const r=x>=1.99?9.99:x/(1-x/2);return pos?Math.max(-1,r):Math.max(-9.99,r);}
 function trendRows(S){
   const all=S.s0+S.n,D=UN===UNITS.day,w=D?(all>=14?7:3):UN.w,K=Math.min(all,UN.K);
   const rows=S.rows.map(s=>{
@@ -166,7 +169,7 @@ function trendRows(S){
     const g=ch.map(c=>c==null?'tf':c*dir<=-TR_CUT?'td':c*dir>=TR_CUT?'tu':'tf');
     const xs=[],ys=[];for(let i=all-K;i<all;i++)if(full[i]!=null){xs.push(i);ys.push(full[i]);}
     const f=ys.length>=(D?5:4)?fit(xs,ys):null,base=ys.length?ys.reduce((a,b)=>a+Math.abs(b),0)/ys.length:0;
-    const wk=f&&base?f.slope*UN.per/base:null,adj=wk==null?null:wk*dir;
+    const wk=f&&base?weekRate(f.slope*UN.per/base,ys.every(v=>v>=0)):null,adj=wk==null?null:wk*dir;
     const st=adj==null?-1:adj<=-TR_WK?0:adj>=TR_WK?2:1;
     /* 높이 자리(0~1): 보이는 기간 이동 평균의 최저~최고. 거의 안 움직인 행이 크게 출렁여 보이지 않게 폭을 평균의 20% 밑으로 줄이지 않는다 */
     const ok=ma.filter(v=>v!=null),lo=Math.min(...ok),hi=Math.max(...ok),mid=(lo+hi)/2,sp=Math.max(hi-lo,Math.abs(mid)*.2,1e-9),pos=ma.map(v=>v==null?null:.12+.76*((v-mid)/sp+.5));

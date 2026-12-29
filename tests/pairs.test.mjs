@@ -12,3 +12,4 @@ for(const n of [14,30,90]){
 test('shared weekend dips and shared growth alone are not a pair',()=>assert.ok(falseRate(60,k=>many(k,i=>100*(i%7>4?.5:1)+8*g()+i*.5))<.08));
 test('a two-day delay is found, with the right delay',()=>{let hit=0;for(let k=0;k<100;k++){const a=many(45,()=>100+10*g()),b=a.map((_,i)=>(i>1?a[i-2]:100)*2+12*g());const p=findPairs(S([a,b])).pairs[0];if(p&&p.a===0&&p.b===1&&p.lag===2&&p.same)hit++;}assert.ok(hit>=90,`${hit}/100`);});
 test('trend verdict: falling, flat, rising',()=>{const r=trendRows(S([many(30,i=>100-i),many(30,()=>100),many(30,i=>50+i*2)])).rows.map(r=>r.st);assert.deepEqual([...r],[0,1,2]);});
+test('a positive metric never falls by more than 100% a week, and rates read as real changes',()=>{const r=trendRows(S([many(30,i=>i===16?5000:0),many(30,i=>i<20?1000:10),many(30,i=>100*1.1**(i/7))])).rows.map(r=>r.wk);assert.ok(r[0]>=-1&&r[1]>=-1,String(r));assert.ok(Math.abs(r[2]-.1)<.01,String(r[2]));});

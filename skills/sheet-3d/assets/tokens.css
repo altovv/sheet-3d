@@ -4,7 +4,7 @@
   --brand-50:#edf6f1;--brand-100:#d5ebdf;--brand-300:#8fcfb1;--brand-500:#3f9a74;--brand-600:#2f7d5f;--brand-700:#25664d;--brand-900:#24372f;
   --mark:#ffd84a;/* 표시 노랑: 심볼의 가장 높은 기둥, 눈여겨볼 한 곳에만 */
   --mat:var(--brand-900);--mat-line:#2e463d;--mat-raise:#2e463d;--mat-border:#4a6358;
-  --ink:#f4f1ea;--sub:#b9c4bd;
+  --ink:#f4f1ea;--sub:#c3cac6;
   --paper:#f7f5ef;--paper-a:rgba(247,245,239,.94);--paper-ink:#1d1b18;--paper-sub:#6b6361;--paper-line:#d9d4ca;
   --surface:#fffdf9;--shadow-s:rgba(0,0,0,.18);--backdrop:rgba(0,0,0,.5);--shadow-m:rgba(0,0,0,.28);--shade:#141210;
   --accent:var(--brand-300);--accent-on:var(--brand-900);--lit:#ffe9a8;--sky:#fff4e0;--ground:#b8b0a0;
